@@ -144,19 +144,12 @@ function CustomerFeedback() {
         .muted { color:#7a8d9d;font-size:12px; }
         .legend { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#f7fafc;padding:13px;border:1px solid #e8eff4;border-radius:9px;font-size:12px;margin:14px 0; }
         .rating-grid { display:grid;grid-template-columns:repeat(11,1fr);gap:7px; }
-        .rating { border:1px solid;border-radius:9px;padding:13px 2px;font-weight:800;cursor:pointer;transition:.18s;background:#fff; }
-        .rating:hover { transform:translateY(-2px);box-shadow:0 5px 12px #29445d16; }
-        .rating.low { background:#fff4f2;border-color:#f4c9c2;color:#bd5146; }
-        .rating.mid { background:#fff9e9;border-color:#f2dfaa;color:#a97716; }
-        .rating.high { background:#effaf4;border-color:#b9e6ce;color:#278255; }
-        .rating.selected { color:white;transform:translateY(-2px);box-shadow:0 5px 13px #29445d22; }
-        .rating.selected.low { background:#df7569;border-color:#df7569; }
-        .rating.selected.mid { background:#d6a943;border-color:#d6a943; }
-        .rating.selected.high { background:#45a879;border-color:#45a879; }
-        .rating-message { padding:13px;border-radius:9px;text-align:center;font-size:13px;margin-top:15px;line-height:1.7; }
-        .rating-message.low { background:#fff1ef;color:#a94a40; }
-        .rating-message.mid { background:#fff8e6;color:#8c681e; }
-        .rating-message.high { background:#edfaf3;color:#26754e; }
+        .rating { border:1px solid #cbd5e1;border-radius:9px;padding:13px 2px;font-weight:800;cursor:pointer;transition:.18s;background:#f1f5f9;color:#334155; }
+        .rating:hover { background:#e2e8f0;border-color:#94a3b8;transform:translateY(-2px);box-shadow:0 5px 12px #29445d16; }
+        .rating.low,.rating.mid,.rating.high { background:#f1f5f9;border-color:#cbd5e1;color:#334155; }
+        .rating.selected,.rating.selected.low,.rating.selected.mid,.rating.selected.high { background:#1e3a5f;border-color:#1e3a5f;color:#fff;transform:translateY(-2px);box-shadow:0 5px 13px #29445d22; }
+        .rating-message { padding:13px;border-radius:9px;text-align:center;font-size:13px;margin-top:15px;line-height:1.7;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0; }
+        .rating-message.low,.rating-message.mid,.rating-message.high { background:#f1f5f9;color:#334155;border-color:#e2e8f0; }
         .tag-list { display:flex;flex-wrap:wrap;gap:8px;margin:12px 0; }
         .tag-button { border:1px solid #d4e5f0;border-radius:30px;padding:8px 12px;background:#f4faff;color:#32698e;font:inherit;font-size:11px;cursor:pointer; }
         .tag-button:hover { background:#e5f4ff;border-color:#9acbe9; }
@@ -204,9 +197,9 @@ function CustomerFeedback() {
               <div className="question-title">{t.q1}</div>
               <p className="muted">{t.choose}</p>
               <div className="legend">
-                <div>🔴 <strong>0–5:</strong> {t.poor}</div>
-                <div>🟠 <strong>6–7:</strong> {t.neutral}</div>
-                <div>🟢 <strong>8–10:</strong> {t.likely}</div>
+                <div><strong>0–5:</strong> {t.poor}</div>
+                <div><strong>6–7:</strong> {t.neutral}</div>
+                <div><strong>8–10:</strong> {t.likely}</div>
               </div>
               <div className="rating-grid">
                 {Array.from({length:11},(_,i) => {
